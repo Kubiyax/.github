@@ -1,0 +1,34 @@
+name: ✨ Task
+description: Describe a new task
+title: "Task: "
+type: Task
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: A clear and concise description of what needs to be done.
+      placeholder: Describe the task in detail.
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: Acceptance Criteria
+      description: List the conditions required for this task to be considered complete (optional).
+      placeholder: |
+        - [ ] ...
+        - [ ] ...
+    validations:
+      required: false
+
+  - type: textarea
+    id: design_reference
+    attributes:
+      label: Design Reference
+      description: "Add a Figma link (e.g., [View Design](https://www.figma.com/file/...)) or drag and drop relevant screenshots below."
+      placeholder: |
+        [View Design](https://www.figma.com/file/...)
+    validations:
+      required: false

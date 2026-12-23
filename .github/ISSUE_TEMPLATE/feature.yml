@@ -1,0 +1,34 @@
+name: 🚀 Feature
+description: Describe a new feature
+title: "Feature: "
+type: Feature
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: A clear and concise description of the feature and the problem it solves.
+      placeholder: Describe the feature in detail.
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope & Key Requirements
+      description: Outline key goals, expected behavior, or what is out of scope (optional).
+      placeholder: |
+        - ...
+        - ...
+    validations:
+      required: false
+
+  - type: textarea
+    id: design_reference
+    attributes:
+      label: Design Reference
+      description: "Add a Figma link (e.g., [View Design](https://www.figma.com/file/...)) or drag and drop relevant screenshots below."
+      placeholder: |
+        [View Design](https://www.figma.com/file/...)
+    validations:
+      required: false

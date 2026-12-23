@@ -1,0 +1,54 @@
+name: 🐞 Bug Report
+description: Report a bug to help us improve
+title: "Bug: "
+type: Bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug! Please fill out the details below.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Write a brief description of the bug, including any relevant context.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      description: List the steps to reproduce the bug.
+      value: |
+        1. ...
+        2. ...
+        3. ...
+        4. ...
+    validations:
+      required: false
+
+  - type: textarea
+    id: current_state
+    attributes:
+      label: Current State
+      description: What is happening currently? Include any errors or unexpected behavior.
+    validations:
+      required: false
+
+  - type: textarea
+    id: expected_state
+    attributes:
+      label: Expected State
+      description: What did you expect to happen?
+    validations:
+      required: false
+
+  - type: textarea
+    id: additional_info
+    attributes:
+      label: Additional Information
+      description: Environment details, logs, screenshots, frequency (always, sometimes, rarely), etc.
+    validations:
+      required: false

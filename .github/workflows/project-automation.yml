@@ -556,4 +556,39 @@ jobs:
                 if (openCount > 0) {
                   core.info(
                     `Parent #${parent.number} still has ${openCount} open direct sub-issue(s).`
-                  
+                  );
+                  return;
+                }
+
+                const closedTimes = nodes
+                  .map((s) => (s.closedAt ? Date.parse(s.closedAt) : 0))
+                  .filter((t) => !Number.isNaN(t));
+                const latestClosedAt = closedTimes.length > 0 ? Math.max(...closedTimes) : 0;
+
+                const lastAlert = [...(parent.comments?.nodes ?? [])]
+                  .reverse()
+                  .find((c) => (c.body ?? '').includes(COMPLETION_MARKER));
+
+                if (lastAlert && Date.parse(lastAlert.createdAt) >= latestClosedAt) {
+                  core.info(
+                    `Parent #${parent.number} already has a current completion alert. Skipping.`
+                  );
+                  return;
+                }
+
+                const total = subIssues.totalCount;
+                await github.rest.issues.createComment({
+                  owner: parent.repository.owner.login,
+                  repo: parent.repository.name,
+                  issue_number: parent.number,
+                  body: [
+                    COMPLETION_MARKER,
+                    `All direct sub-issues under this Feature are now closed (${total}/${total}).`,
+                    `Please check whether this Feature is ready to move to **${statuses.done}** or if additional items are still planned.`,
+                  ].join('\n'),
+                });
+                core.info(`Posted completion alert comment on parent #${parent.number}.`);
+              }
+            } catch (error) {
+              core.setFailed(error.message || String(error));
+            }

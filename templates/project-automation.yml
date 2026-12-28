@@ -1,0 +1,17 @@
+name: Project Automation
+
+on:
+  pull_request:
+    types: [opened, reopened, review_requested, closed]
+  pull_request_review:
+    types: [submitted]
+  issues:
+    types: [closed, reopened]
+
+jobs:
+  sync-project:
+    uses: Kubiyax/.github/.github/workflows/project-automation.yml@main
+    with:
+      project_number: 9999          # מספר פרויקט הבדיקה שלך
+      integration_branches: "main" # לשנות ל-"dev" בפרויקטים עם ענף dev
+    secrets: inherit
